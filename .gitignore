@@ -1,5 +1,11 @@
-# Node.js
+# Dependencies and build output
 node_modules/
+dist/
 
-# .env file
+# Local environment files
 .env
+.env.*
+
+# System files
+.DS_Store
+Thumbs.db
