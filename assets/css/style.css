@@ -1,5 +1,38 @@
 /* Shakila Boler portfolio. Version 2. Mobile first. */
 
+/* Poppins, self-hosted (SIL Open Font License, see assets/fonts/OFL.txt). Latin subset. */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-700.woff2") format("woff2");
+}
+
 :root {
   --bg: #0c1022;
   --surface: #1f2235;
@@ -230,6 +263,11 @@ a {
 
 /* Home */
 
+/* The spinning glow behind the portrait must never cause sideways scrolling on phones. */
+.home {
+  overflow-x: clip;
+}
+
 .hero {
   display: flex;
   flex-direction: column-reverse;
@@ -406,7 +444,7 @@ a {
   padding: 1.25rem;
 }
 
-.project h2 {
+.project h3 {
   font-size: 1.1rem;
   line-height: 1.3;
 }
@@ -450,6 +488,140 @@ a {
 .link-list span {
   display: block;
   color: var(--muted);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.project-actions .project-link {
+  margin-top: 0;
+}
+
+.project-link-secondary {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--accent-2);
+}
+
+.project-note {
+  align-self: flex-start;
+  padding: 0.2rem 0.7rem;
+  border-left: 3px solid var(--accent-2);
+  background: rgba(51, 204, 255, 0.08);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.more-link {
+  margin-top: 1.5rem;
+}
+
+/* Mortgage calculator */
+
+.calc {
+  display: grid;
+  gap: 2rem;
+  max-width: 900px;
+}
+
+.calc-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.calc-results {
+  display: grid;
+  gap: 1rem;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.result {
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius);
+}
+
+.result dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.result dd {
+  font-size: 1.5rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.schedule {
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.schedule summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.table-wrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.schedule table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule th,
+.schedule td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.schedule th:first-child,
+.schedule td:first-child {
+  text-align: left;
+}
+
+.calc-notes {
+  max-width: 70ch;
+  color: var(--muted);
+}
+
+.calc-notes h2 {
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.calc-notes p + p,
+.calc-notes p + h2 {
+  margin-top: 0.75rem;
+}
+
+.calc-notes code {
+  color: var(--text);
 }
 
 /* Contact */

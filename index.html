@@ -10,26 +10,75 @@
     />
     <meta name="author" content="Shakila Boler" />
     <meta name="theme-color" content="#0c1022" />
+    <meta property="og:site_name" content="Shakila Boler" />
     <meta property="og:title" content="Shakila Boler | Full-Stack Software Engineer" />
     <meta
       property="og:description"
-      content="Projects, resume and contact for Shakila Boler, full-stack software engineer."
+      content="Projects, live demos, resume and contact for Shakila Boler, full-stack software engineer."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://shakilaboler.github.io/" />
+    <meta property="og:image" content="https://shakilaboler.github.io/assets/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shakila Boler, Full-Stack Software Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shakila Boler | Full-Stack Software Engineer" />
     <meta
-      property="og:image"
-      content="https://shakilaboler.github.io/assets/images/shakila-boler.png"
+      name="twitter:description"
+      content="Projects, live demos, resume and contact for Shakila Boler, full-stack software engineer."
+    />
+    <meta
+      name="twitter:image"
+      content="https://shakilaboler.github.io/assets/images/og-image.jpg"
     />
     <link rel="canonical" href="https://shakilaboler.github.io/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="preload"
+      href="assets/fonts/poppins-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/poppins-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="assets/css/style.css" />
     <script src="assets/js/main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shakila Boler",
+        "jobTitle": "Full-Stack Software Engineer",
+        "url": "https://shakilaboler.github.io/",
+        "image": "https://shakilaboler.github.io/assets/images/shakila-boler-600.webp",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Aurelius Compliance Group",
+          "url": "https://acgcompliance.com"
+        },
+        "knowsAbout": [
+          "TypeScript",
+          "Java",
+          "React",
+          "Angular",
+          "Node.js",
+          "Next.js",
+          "PostgreSQL"
+        ],
+        "sameAs": [
+          "https://github.com/Shakilaboler",
+          "https://www.linkedin.com/in/shakila-boler-67a85171/",
+          "https://shakila-dev.vercel.app"
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -77,10 +126,16 @@
             <span aria-hidden="true"></span>
             <div class="image">
               <img
-                src="assets/images/shakila-boler.png"
+                src="assets/images/shakila-boler-600.webp"
+                srcset="
+                  assets/images/shakila-boler-400.webp 400w,
+                  assets/images/shakila-boler-600.webp 600w
+                "
+                sizes="(min-width: 900px) 370px, 75vw"
                 alt="Portrait of Shakila Boler"
                 width="600"
                 height="785"
+                fetchpriority="high"
               />
             </div>
           </div>

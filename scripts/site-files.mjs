@@ -5,9 +5,14 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-export const PAGES = ["index.html", "projects.html", "contact.html", "404.html"];
+export const PAGES = ["index.html", "projects.html", "mortgage.html", "contact.html", "404.html"];
 
-export const STATIC_FILES = ["ShakilaBoler_SDE_Resume.pdf", ".nojekyll"];
+export const STATIC_FILES = [
+  "ShakilaBoler_SDE_Resume.pdf",
+  ".nojekyll",
+  "robots.txt",
+  "sitemap.xml",
+];
 
 export const STATIC_DIRS = ["assets"];
 

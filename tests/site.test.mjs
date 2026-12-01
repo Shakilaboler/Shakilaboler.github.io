@@ -83,6 +83,36 @@ describe("contact form", () => {
   });
 });
 
+describe("search engines and sharing", () => {
+  const sitemap = read("sitemap.xml");
+
+  it("lists every public page in the sitemap and points robots.txt at it", () => {
+    for (const page of PAGES.filter((p) => p !== "404.html")) {
+      const url = page === "index.html" ? "" : page;
+      assert.ok(sitemap.includes(`<loc>https://shakilaboler.github.io/${url}</loc>`), page);
+    }
+    assert.ok(read("robots.txt").includes("Sitemap: https://shakilaboler.github.io/sitemap.xml"));
+  });
+
+  it("gives public pages a canonical URL, a preview image and a favicon", () => {
+    for (const page of PAGES.filter((p) => p !== "404.html")) {
+      const html = read(page);
+      assert.ok(html.includes('<link rel="canonical" href="https://shakilaboler.github.io/'), page);
+      assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+og-image\.jpg"/, page);
+      assert.match(html, /<meta name="twitter:card" content="summary_large_image"/, page);
+      assert.match(html, /<link rel="icon" href="[^"]*favicon\.svg"/, page);
+    }
+  });
+
+  it("keeps the 404 page out of search results", () => {
+    assert.match(read("404.html"), /<meta name="robots" content="noindex"/);
+  });
+
+  it("does not load fonts from a third party", () => {
+    for (const page of PAGES) assert.ok(!read(page).includes("fonts.googleapis.com"), page);
+  });
+});
+
 describe("repository hygiene", () => {
   it("does not ship server packages or secrets in package.json", () => {
     const pkg = JSON.parse(read("package.json"));
