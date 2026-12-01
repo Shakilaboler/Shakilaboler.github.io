@@ -1,65 +1,139 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
   <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shakila Boler Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-
-    <link
-      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
-      rel="stylesheet"
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shakila Boler | Full-Stack Software Engineer</title>
+    <meta
+      name="description"
+      content="Shakila Boler is a full-stack software engineer and founder. See her projects, download her resume or get in touch."
     />
-    <link rel="import" href="social-icons.html" />
+    <meta name="author" content="Shakila Boler" />
+    <meta name="theme-color" content="#0c1022" />
+    <meta property="og:title" content="Shakila Boler | Full-Stack Software Engineer" />
+    <meta
+      property="og:description"
+      content="Projects, resume and contact for Shakila Boler, full-stack software engineer."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shakilaboler.github.io/" />
+    <meta
+      property="og:image"
+      content="https://shakilaboler.github.io/assets/images/shakila-boler.png"
+    />
+    <link rel="canonical" href="https://shakilaboler.github.io/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/main.js" defer></script>
   </head>
-
   <body>
-    <header class="header">
-      <a href="#" class="logo">Shakila Boler Portfolio</a>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-      <nav class="navbar">
-        <a href="index.html" style="--i: 1" class="active">Home</a>
-        <a href="projects.html" style="--i: 4">Projects</a>
-        <a href="contact.html" style="--i: 5">Contact</a>
+    <header class="header">
+      <a href="index.html" class="logo">Shakila Boler</a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-controls="site-nav"
+        aria-expanded="false"
+        aria-label="Open menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="navbar" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
       </nav>
     </header>
 
-    <section class="home">
-      <div id="social-icons-placeholder"></div>
-      <div class="home-content">
-        <h1>Hi, I'm Shakila Boler</h1>
-        <h3>Backend Developer</h3>
-        <p id="bio"></p>
-        <a
-          href="ShakilaBoler_SDE_Resume.pdf"
-          download="Shakila Boler SDE Resume.pdf"
-          class="btn"
-          >Download Resume</a
-        >
-      </div>
-
-      <div class="home-img">
-        <div class="glowing-square">
-          <span></span>
-          <span></span>
-          <div class="image">
-            <img id="avatar" alt="GitHub Avatar" />
+    <main id="main" class="page home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Hi, I'm</p>
+          <h1 id="hero-title">Shakila Boler</h1>
+          <p class="hero-role">Full-Stack Software Engineer</p>
+          <p id="bio" class="hero-bio">
+            I turn real-world problems into working products. I build web apps, APIs and tools with
+            TypeScript, Java, React, Angular and Node.js. I also founded Aurelius Compliance Group,
+            where I build software for care providers.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="ShakilaBoler_SDE_Resume.pdf" download="Shakila Boler Resume.pdf">
+              Download Resume
+            </a>
+            <a class="btn btn-outline" href="projects.html">View Projects</a>
           </div>
         </div>
-      </div>
-    </section>
-    <script src="app.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        fetch("social-icons.html")
-          .then((response) => response.text())
-          .then((data) => {
-            document.getElementById("social-icons-placeholder").innerHTML =
-              data;
-          });
-      });
-    </script>
-    <script type="module" src="app.js"></script>
+
+        <div class="hero-img">
+          <div class="glowing-square">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <div class="image">
+              <img
+                src="assets/images/shakila-boler.png"
+                alt="Portrait of Shakila Boler"
+                width="600"
+                height="785"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <ul class="social" aria-label="Find me online">
+        <li>
+          <a
+            href="https://github.com/Shakilaboler"
+            aria-label="GitHub profile"
+            rel="noopener"
+            target="_blank"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"
+              />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.linkedin.com/in/shakila-boler-67a85171/"
+            aria-label="LinkedIn profile"
+            rel="noopener"
+            target="_blank"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm1.8 13.1H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"
+              />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://shakila-dev.vercel.app"
+            aria-label="Developer portfolio"
+            rel="noopener"
+            target="_blank"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.6C8.9 5.5 8.4 6.7 8.1 8ZM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.2 5.6c.6-1.1 1.1-2.3 1.4-3.6h3a8 8 0 0 1-4.4 3.6Zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"
+              />
+            </svg>
+          </a>
+        </li>
+      </ul>
+      <p class="copyright">&copy; <span data-year>2026</span> Shakila Boler</p>
+    </footer>
   </body>
 </html>
