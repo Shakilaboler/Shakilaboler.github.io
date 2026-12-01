@@ -66,6 +66,18 @@ frame) and fixes the rest.
   other sites, add `shakilaboler.github.io` under Allowed origins in the EmailJS dashboard.
 - Every link that opens a new tab uses `rel="noopener"`.
 
+## December 2026 update
+
+- **Live demos on the projects page.** The Spotify game has a no-login demo, SLY has a live site, and
+  the Java Mortgage Calculator has a browser version at `mortgage.html`. Back-end services are
+  labeled as such. A new section links live products.
+- **Browser mortgage calculator.** Exact decimal math with BigInt and the same cent rounding as the
+  Java app. `tests/mortgage.test.mjs` checks it against values produced by the Java app.
+- **Faster pages.** Poppins is self-hosted and preloaded instead of loaded from Google Fonts.
+  Images are WebP with responsive sizes, and only the first image loads eagerly.
+- **Search and sharing.** Favicon, `robots.txt`, `sitemap.xml`, a 1200x630 preview image, Twitter
+  card tags, Person structured data, and a noindex 404 page.
+
 ## Screenshots
 
 | Projects                                        | Phone                                                | Phone menu                                                |
@@ -100,10 +112,13 @@ site. There is no build step.
 ## Project structure
 
 ```text
-index.html, projects.html, contact.html, 404.html
+index.html, projects.html, mortgage.html, contact.html, 404.html
+robots.txt, sitemap.xml
 assets/css/style.css
 assets/js/main.js       menu, footer year, GitHub bio
 assets/js/contact.js    contact form
+assets/js/mortgage*.js  browser mortgage calculator (math in mortgage-core.js, tested against Java)
+assets/fonts/           self-hosted Poppins (SIL Open Font License)
 assets/images/
 ShakilaBoler_SDE_Resume.pdf
 scripts/                build and preview helpers

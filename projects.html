@@ -10,12 +10,43 @@
     />
     <meta name="author" content="Shakila Boler" />
     <meta name="theme-color" content="#0c1022" />
+    <meta property="og:site_name" content="Shakila Boler" />
+    <meta property="og:title" content="Projects | Shakila Boler" />
+    <meta
+      property="og:description"
+      content="Live demos and source code by Shakila Boler: Angular, React, Java and Next.js projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shakilaboler.github.io/projects.html" />
+    <meta property="og:image" content="https://shakilaboler.github.io/assets/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shakila Boler, Full-Stack Software Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Projects | Shakila Boler" />
+    <meta
+      name="twitter:description"
+      content="Live demos and source code by Shakila Boler: Angular, React, Java and Next.js projects."
+    />
+    <meta
+      name="twitter:image"
+      content="https://shakilaboler.github.io/assets/images/og-image.jpg"
+    />
     <link rel="canonical" href="https://shakilaboler.github.io/projects.html" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="preload"
+      href="assets/fonts/poppins-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/poppins-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="assets/css/style.css" />
     <script src="assets/js/main.js" defer></script>
@@ -44,24 +75,33 @@
     <main id="main" class="page">
       <h1 class="page-title">Projects</h1>
       <p class="page-intro">
-        A selection of my public work. Each card links to the source code or a live site.
+        A selection of my public work. Try the live demos, or read the source on GitHub.
       </p>
 
+      <h2 class="section-title">Code projects</h2>
       <ul class="project-grid">
         <li class="project">
           <img
-            src="assets/images/spotify-guessing-game.jpg"
-            alt="Who's Who game start screen with a Log in with Spotify button"
-            width="1280"
-            height="800"
-            loading="lazy"
+            src="assets/images/spotify-guessing-game-800.webp"
+            srcset="
+              assets/images/spotify-guessing-game-480.webp 480w,
+              assets/images/spotify-guessing-game-800.webp 800w
+            "
+            sizes="(min-width: 900px) 360px, (min-width: 640px) 45vw, 90vw"
+            alt="Who's Who demo round with a cover clue, four song choices and the answer"
+            width="800"
+            height="500"
+            fetchpriority="high"
           />
           <div class="project-body">
-            <h2>Who's Who: Spotify Guessing Game</h2>
+            <h3>Who's Who: Spotify Guessing Game</h3>
             <p>
-              Hear a clip and pick the right song. Version 2 runs on Angular 22 with standalone
-              components and signals. It signs in with Spotify using Authorization Code with PKCE,
-              so no secret lives in the browser.
+              Guess the song from a short clip. Angular 22 with standalone components and signals.
+              It signs in with Spotify using Authorization Code with PKCE, so no secret lives in the
+              browser.
+            </p>
+            <p class="project-note">
+              Demo mode needs no login. It uses made-up songs and picture clues.
             </p>
             <ul class="tags" aria-label="Technologies">
               <li>Angular</li>
@@ -69,31 +109,49 @@
               <li>Spotify Web API</li>
               <li>Vitest</li>
             </ul>
-            <a
-              class="project-link"
-              href="https://github.com/Shakilaboler/spotifyGuessingGame"
-              rel="noopener"
-              target="_blank"
-            >
-              Source on GitHub
-            </a>
+            <div class="project-actions">
+              <a
+                class="project-link"
+                href="https://shakilaboler.github.io/spotifyGuessingGame/"
+                rel="noopener"
+                target="_blank"
+              >
+                Play the demo
+              </a>
+              <a
+                class="project-link project-link-secondary"
+                href="https://github.com/Shakilaboler/spotifyGuessingGame"
+                rel="noopener"
+                target="_blank"
+              >
+                Source
+              </a>
+            </div>
           </div>
         </li>
 
         <li class="project">
           <img
-            src="assets/images/sly-landing-page.jpg"
+            src="assets/images/sly-landing-page-800.webp"
+            srcset="
+              assets/images/sly-landing-page-480.webp 480w,
+              assets/images/sly-landing-page-800.webp 800w
+            "
+            sizes="(min-width: 900px) 360px, (min-width: 640px) 45vw, 90vw"
             alt="SLY landing page hero with the headline Writing that sounds like you"
-            width="1280"
-            height="800"
+            width="800"
+            height="500"
             loading="lazy"
           />
           <div class="project-body">
-            <h2>SLY: Sound Like Yourself</h2>
+            <h3>SLY: Sound Like Yourself</h3>
             <p>
               Marketing site and pricing page for a writing product. React and TypeScript on Vite,
               with Stripe Checkout created by a serverless function that validates every plan on the
               server.
+            </p>
+            <p class="project-note">
+              Payments are not switched on. Checkout says so instead of taking money.
             </p>
             <ul class="tags" aria-label="Technologies">
               <li>React</li>
@@ -101,82 +159,141 @@
               <li>Tailwind CSS</li>
               <li>Stripe</li>
             </ul>
-            <a
-              class="project-link"
-              href="https://github.com/Shakilaboler/sly-app"
-              rel="noopener"
-              target="_blank"
-            >
-              Source on GitHub
-            </a>
+            <div class="project-actions">
+              <a
+                class="project-link"
+                href="https://sly-app-peach.vercel.app"
+                rel="noopener"
+                target="_blank"
+              >
+                Live site
+              </a>
+              <a
+                class="project-link project-link-secondary"
+                href="https://github.com/Shakilaboler/sly-app"
+                rel="noopener"
+                target="_blank"
+              >
+                Source
+              </a>
+            </div>
           </div>
         </li>
 
         <li class="project">
           <img
-            src="assets/images/hospital-booking.jpg"
+            src="assets/images/mortgage-calculator-800.webp"
+            srcset="
+              assets/images/mortgage-calculator-480.webp 480w,
+              assets/images/mortgage-calculator-800.webp 800w
+            "
+            sizes="(min-width: 900px) 360px, (min-width: 640px) 45vw, 90vw"
+            alt="Mortgage calculator showing a monthly payment of $1,264.14"
+            width="800"
+            height="500"
+            loading="lazy"
+          />
+          <div class="project-body">
+            <h3>Mortgage Calculator</h3>
+            <p>
+              A Java 21 command line calculator with BigDecimal money math, input checks and 51 unit
+              tests. The browser version uses the same formula and cent rounding.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Java</li>
+              <li>JUnit 5</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="project-actions">
+              <a class="project-link" href="mortgage.html">Try it in the browser</a>
+              <a
+                class="project-link project-link-secondary"
+                href="https://github.com/Shakilaboler/MortgageCalculatorV1.1"
+                rel="noopener"
+                target="_blank"
+              >
+                Java source
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li class="project">
+          <img
+            src="assets/images/hospital-booking-640.webp"
             alt="Hospital Booking System preview"
             width="640"
             height="422"
             loading="lazy"
           />
           <div class="project-body">
-            <h2>Hospital Booking System</h2>
+            <h3>Hospital Booking System</h3>
             <p>
-              Patient appointment system built with Java, HTML, CSS and SQL. Patients and doctors
-              each enter their side of the booking.
+              REST service for a small clinic. It stores doctors and patients and books
+              appointments. Java 17 and Spring Boot with Amazon DynamoDB. Team project.
             </p>
+            <p class="project-note">Back-end service. Source and tests on GitHub.</p>
             <ul class="tags" aria-label="Technologies">
               <li>Java</li>
-              <li>SQL</li>
-              <li>HTML and CSS</li>
+              <li>Spring Boot</li>
+              <li>DynamoDB</li>
             </ul>
-            <a
-              class="project-link"
-              href="https://github.com/Shakilaboler/portfolio-project-booking-system"
-              rel="noopener"
-              target="_blank"
-            >
-              Source on GitHub
-            </a>
+            <div class="project-actions">
+              <a
+                class="project-link"
+                href="https://github.com/Shakilaboler/portfolio-project-booking-system#readme"
+                rel="noopener"
+                target="_blank"
+              >
+                Source and README
+              </a>
+            </div>
           </div>
         </li>
 
         <li class="project">
           <img
-            src="assets/images/game-ranker.jpeg"
-            alt="Game Ranking System preview"
-            width="844"
-            height="320"
+            src="assets/images/game-ranker-640.webp"
+            alt="Game Ranker logo"
+            width="640"
+            height="243"
             loading="lazy"
           />
           <div class="project-body">
-            <h2>Game Ranking System</h2>
-            <p>Game ranker that turns release data into clear rankings of popular titles.</p>
+            <h3>Game Ranking System</h3>
+            <p>
+              Players add video games, vote them up or down and browse leaderboards. Java services
+              on AWS Lambda with DynamoDB. Team project.
+            </p>
+            <p class="project-note">Back-end service. Source, tests and screenshots on GitHub.</p>
             <ul class="tags" aria-label="Technologies">
               <li>Java</li>
+              <li>AWS Lambda</li>
+              <li>DynamoDB</li>
             </ul>
-            <a
-              class="project-link"
-              href="https://github.com/Shakilaboler/portfolio-project-ranking-system"
-              rel="noopener"
-              target="_blank"
-            >
-              Source on GitHub
-            </a>
+            <div class="project-actions">
+              <a
+                class="project-link"
+                href="https://github.com/Shakilaboler/portfolio-project-ranking-system#readme"
+                rel="noopener"
+                target="_blank"
+              >
+                Source and README
+              </a>
+            </div>
           </div>
         </li>
 
         <li class="project">
           <img
-            src="assets/images/twitter-api.jpg"
+            src="assets/images/twitter-api-640.webp"
             alt="Twitter API project preview"
             width="640"
             height="320"
             loading="lazy"
           />
           <div class="project-body">
-            <h2>Twitter API</h2>
+            <h3>Twitter API</h3>
             <p>
               A REST API modeled on Twitter, designed to be simple for developers to adopt.
               Coursework project. The source is not public.
@@ -190,14 +307,14 @@
 
         <li class="project">
           <img
-            src="assets/images/lemonade-stand.jpg"
+            src="assets/images/lemonade-stand-640.webp"
             alt="Lemonade Stand API project preview"
             width="640"
             height="430"
             loading="lazy"
           />
           <div class="project-body">
-            <h2>Lemonade Stand API</h2>
+            <h3>Lemonade Stand API</h3>
             <p>
               An API for running lemonade stand operations, written in structured Java. Coursework
               project. The source is not public.
@@ -209,6 +326,127 @@
           </div>
         </li>
       </ul>
+
+      <h2 class="section-title">Live products</h2>
+      <p class="page-intro">
+        Products I build and run as founder of Aurelius Compliance Group and other ventures.
+      </p>
+      <ul class="project-grid">
+        <li class="project">
+          <img
+            src="assets/images/caresuite-site-800.webp"
+            srcset="
+              assets/images/caresuite-site-480.webp 480w,
+              assets/images/caresuite-site-800.webp 800w
+            "
+            sizes="(min-width: 900px) 360px, (min-width: 640px) 45vw, 90vw"
+            alt="Aurelius Compliance Group home page"
+            width="800"
+            height="500"
+            loading="lazy"
+          />
+          <div class="project-body">
+            <h3>Aurelius CareSuite</h3>
+            <p>
+              EHR and eMAR for assisted living and behavioral health. Med passes, controlled
+              substance counts, charting, incident reports, e-signatures and audit trails.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Next.js</li>
+              <li>TypeScript</li>
+              <li>Prisma</li>
+              <li>PostgreSQL</li>
+            </ul>
+            <div class="project-actions">
+              <a
+                class="project-link"
+                href="https://acgcompliance.com"
+                rel="noopener"
+                target="_blank"
+              >
+                Visit the site
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li class="project">
+          <img
+            src="assets/images/street-eatz-800.webp"
+            srcset="
+              assets/images/street-eatz-480.webp 480w,
+              assets/images/street-eatz-800.webp 800w
+            "
+            sizes="(min-width: 900px) 360px, (min-width: 640px) 45vw, 90vw"
+            alt="Street Eatz home page with food truck listings"
+            width="800"
+            height="500"
+            loading="lazy"
+          />
+          <div class="project-body">
+            <h3>Street Eatz</h3>
+            <p>
+              A food truck marketplace with customer, seller and driver views. Ordering, pickup,
+              delivery and live tracking.
+            </p>
+            <p class="project-note">Runs on demo data. No real orders or payments.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Next.js</li>
+              <li>TypeScript</li>
+              <li>PostgreSQL</li>
+            </ul>
+            <div class="project-actions">
+              <a
+                class="project-link"
+                href="https://street-eatz.vercel.app"
+                rel="noopener"
+                target="_blank"
+              >
+                Try the demo
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li class="project">
+          <img
+            src="assets/images/medyssey-800.webp"
+            srcset="assets/images/medyssey-480.webp 480w, assets/images/medyssey-800.webp 800w"
+            sizes="(min-width: 900px) 360px, (min-width: 640px) 45vw, 90vw"
+            alt="Medyssey quest menu with six anatomy quests"
+            width="800"
+            height="500"
+            loading="lazy"
+          />
+          <div class="project-body">
+            <h3>Medyssey</h3>
+            <p>
+              A free anatomy game. Each quest teaches one body system by playing it. No sign up.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Next.js</li>
+              <li>TypeScript</li>
+              <li>PostgreSQL</li>
+            </ul>
+            <div class="project-actions">
+              <a
+                class="project-link"
+                href="https://medyssey.acgcompliance.com"
+                rel="noopener"
+                target="_blank"
+              >
+                Play it
+              </a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <p class="more-link">
+        More products are on my
+        <a href="https://shakila-dev.vercel.app/#work" rel="noopener" target="_blank"
+          >developer portfolio</a
+        >.
+      </p>
 
       <h2 class="section-title">Live sites</h2>
       <ul class="link-list">
